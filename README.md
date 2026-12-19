@@ -1,6 +1,6 @@
-# Bayesian-RSI
+# Bayesian-RSI: Posterior-Guided Recursive Self-Improvement of LLMs
 
-**Posterior-guided, sample-efficient recursive self-improvement (RSI) for LLM fine-tuning.**
+**Sample-efficient recursive self-improvement (RSI) for LLMs with a Bayesian outer decision layer over gradient-based training.**
 
 In recursive self-improvement, every generation requires an expensive fine-tuning and evaluation round. With limited compute, the goal is not to search as many recipes as possible, but to choose **which few experiments are worth running**. Bayesian-RSI treats each generation as a decision problem over a shared mixed-training recipe: it maintains a posterior over global data/training interventions, selects informative candidates, updates its belief from observed validation outcomes, and carries evidence across generations.
 
@@ -224,7 +224,7 @@ If you use this repository, please cite:
 
 ```bibtex
 @article{bayesian_rsi_2026,
-  title   = {Bayesian-RSI: Posterior-Guided Sample-Efficient Recursive Self-Improvement for LLM Fine-Tuning},
+  title   = {Bayesian-RSI: Posterior-Guided Recursive Self-Improvement of LLMs},
   author  = {Bayesian-RSI Team},
   journal = {arXiv preprint},
   year    = {2026}

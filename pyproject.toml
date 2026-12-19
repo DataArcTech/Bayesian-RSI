@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bayesian-rsi"
 version = "0.1.0"
-description = "Posterior-guided, sample-efficient recursive self-improvement for LLM fine-tuning"
+description = "Posterior-guided recursive self-improvement of LLMs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
