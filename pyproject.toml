@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian-rsi"
+version = "0.1.0"
+description = "Posterior-guided, sample-efficient recursive self-improvement for LLM fine-tuning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "torch>=2.1",
+  "transformers>=4.40",
+  "peft>=0.10",
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "pandas",
+  "pyarrow",
+  "rdkit",
+  "sympy",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+download = ["huggingface_hub", "requests"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["bayesian_rsi"]

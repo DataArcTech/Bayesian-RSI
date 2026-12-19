@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Bayesian-RSI local artifacts
+runs/
+results/
+data/
+models/
+*.log
+.env
+.venv/
+.DS_Store

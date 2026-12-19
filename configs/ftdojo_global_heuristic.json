@@ -1,0 +1,603 @@
+{
+  "run_name": "ftdojo_global_v1",
+  "data_root": "data/ftdojo",
+  "output_root": "runs",
+  "base_model": "models/Qwen2.5-7B-Instruct",
+  "train_tasks": [
+    "chemcotbench_mol_edit",
+    "chemcotbench_mol_und",
+    "chemcotbench_mol_opt",
+    "chemcotbench_reaction",
+    "aime24",
+    "aime25",
+    "tablebench_data_analysis",
+    "tablebench_fact_checking",
+    "tablebench_numerical_reasoning"
+  ],
+  "blind_tasks": [
+    "panorama_pi4pc",
+    "panorama_par4pc",
+    "panorama_noc4pc",
+    "FinanceIQ_gen"
+  ],
+  "generations": 4,
+  "cards_by_method": {
+    "heuristic": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "bayesian": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "static": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "eval_cards_by_method": {
+    "heuristic": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "bayesian": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "static": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "coach_device": "cuda:0",
+  "seed": 42,
+  "run_blind_coach": true,
+  "methods": [
+    "heuristic"
+  ],
+  "budget": {
+    "full_experiments_per_task": 2,
+    "max_probes_per_task": 2,
+    "mopen_triggers_per_task": 1,
+    "mopen_epsilon": 0.5,
+    "anchor_count": 64,
+    "anchor_ratio": 0.1,
+    "blind_max_samples_cap": 32,
+    "blind_max_steps_cap": 14,
+    "blind_max_seq_len_cap": 1536
+  },
+  "tasks": {
+    "chemcotbench_mol_edit": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 512
+      },
+      "gen_overrides": {
+        "max_new_tokens": 128,
+        "batch_size": 8
+      },
+      "eval_sizes": {
+        "eval_val_size": 50,
+        "eval_test_size": 50,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "chemcotbench_mol_und": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 512
+      },
+      "gen_overrides": {
+        "max_new_tokens": 128,
+        "batch_size": 8
+      },
+      "eval_sizes": {
+        "eval_val_size": 160,
+        "eval_test_size": 160,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "chemcotbench_mol_opt": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 512
+      },
+      "gen_overrides": {
+        "max_new_tokens": 160,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 300,
+        "eval_test_size": 300,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "chemcotbench_reaction": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 512
+      },
+      "gen_overrides": {
+        "max_new_tokens": 256,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 237,
+        "eval_test_size": 237,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "aime24": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 640
+      },
+      "gen_overrides": {
+        "max_new_tokens": 320,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 15,
+        "eval_test_size": 15,
+        "probe_eval_size": 8
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "aime25": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 4000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 640
+      },
+      "gen_overrides": {
+        "max_new_tokens": 320,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 15,
+        "eval_test_size": 15,
+        "probe_eval_size": 8
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "tablebench_data_analysis": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 6000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 2048
+      },
+      "gen_overrides": {
+        "max_new_tokens": 384,
+        "batch_size": 2
+      },
+      "eval_sizes": {
+        "eval_val_size": 170,
+        "eval_test_size": 170,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "tablebench_fact_checking": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 6000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 2048
+      },
+      "gen_overrides": {
+        "max_new_tokens": 256,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 48,
+        "eval_test_size": 48,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "tablebench_numerical_reasoning": {
+      "data_plan": {
+        "max_samples": 2000,
+        "max_prompt_chars": 6000,
+        "pool_limit": 256,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 250,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "max_seq_len": 2048
+      },
+      "gen_overrides": {
+        "max_new_tokens": 256,
+        "batch_size": 4
+      },
+      "eval_sizes": {
+        "eval_val_size": 197,
+        "eval_test_size": 197,
+        "probe_eval_size": 32
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    },
+    "panorama_pi4pc": {
+      "data_plan": {
+        "max_samples": 32,
+        "max_prompt_chars": 200000,
+        "pool_limit": 64,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 14,
+        "batch_size": 1,
+        "grad_accum": 4,
+        "max_seq_len": 1536
+      },
+      "gen_overrides": {
+        "max_new_tokens": 64,
+        "batch_size": 2
+      },
+      "eval_sizes": {
+        "blind_val_size": 100,
+        "blind_test_size": 100,
+        "blind_coach_val_size": 32,
+        "eval_val_size": 100,
+        "eval_test_size": 100,
+        "probe_eval_size": 16
+      },
+      "eval_loader_kwargs": {
+        "max_prompt_chars": 1000000,
+        "pool_limit": 50000
+      },
+      "summary_kwargs": {
+        "max_prompt_chars": 200000,
+        "pool_limit": 16
+      }
+    },
+    "panorama_par4pc": {
+      "data_plan": {
+        "max_samples": 32,
+        "max_prompt_chars": 200000,
+        "pool_limit": 64,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 14,
+        "batch_size": 1,
+        "grad_accum": 4,
+        "max_seq_len": 1536
+      },
+      "gen_overrides": {
+        "max_new_tokens": 96,
+        "batch_size": 2
+      },
+      "eval_sizes": {
+        "blind_val_size": 100,
+        "blind_test_size": 100,
+        "blind_coach_val_size": 32,
+        "eval_val_size": 100,
+        "eval_test_size": 100,
+        "probe_eval_size": 16
+      },
+      "eval_loader_kwargs": {
+        "max_prompt_chars": 1000000,
+        "pool_limit": 50000
+      },
+      "summary_kwargs": {
+        "max_prompt_chars": 200000,
+        "pool_limit": 16
+      }
+    },
+    "panorama_noc4pc": {
+      "data_plan": {
+        "max_samples": 32,
+        "max_prompt_chars": 200000,
+        "pool_limit": 64,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 14,
+        "batch_size": 1,
+        "grad_accum": 4,
+        "max_seq_len": 1536
+      },
+      "gen_overrides": {
+        "max_new_tokens": 64,
+        "batch_size": 2
+      },
+      "eval_sizes": {
+        "blind_val_size": 100,
+        "blind_test_size": 100,
+        "blind_coach_val_size": 32,
+        "eval_val_size": 100,
+        "eval_test_size": 100,
+        "probe_eval_size": 16
+      },
+      "eval_loader_kwargs": {
+        "max_prompt_chars": 1000000,
+        "pool_limit": 50000
+      },
+      "summary_kwargs": {
+        "max_prompt_chars": 200000,
+        "pool_limit": 16
+      }
+    },
+    "FinanceIQ_gen": {
+      "data_plan": {
+        "max_samples": 32,
+        "max_prompt_chars": 200000,
+        "pool_limit": 64,
+        "cot_mode": "none",
+        "dedup": true,
+        "subtask_balanced": false,
+        "format_contract": false,
+        "require_valid_json": false
+      },
+      "train_plan": {
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "learning_rate": 0.0001,
+        "num_steps": 14,
+        "batch_size": 1,
+        "grad_accum": 4,
+        "max_seq_len": 1536
+      },
+      "gen_overrides": {
+        "max_new_tokens": 16,
+        "batch_size": 8
+      },
+      "eval_sizes": {
+        "blind_val_size": 472,
+        "blind_test_size": 472,
+        "blind_coach_val_size": 64,
+        "eval_val_size": 472,
+        "eval_test_size": 472,
+        "probe_eval_size": 16
+      },
+      "eval_loader_kwargs": {},
+      "summary_kwargs": {
+        "max_prompt_chars": 8000
+      }
+    }
+  },
+  "crossgen_train_plan": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "learning_rate": 8e-05,
+    "num_steps": 400,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "max_seq_len": 768
+  },
+  "crossgen_max_task_records": 384,
+  "crossgen_max_total_records": 4000,
+  "crossgen_enabled": true,
+  "crossgen_mode": "sft",
+  "mopd": {
+    "prompts_per_task": 384,
+    "shards_per_task": 1,
+    "rollout_temperature": 0.7,
+    "rollout_top_p": 0.9,
+    "rollout_max_new_tokens": null,
+    "rollout_batch_size": 4,
+    "teacher_top_k": 32,
+    "teacher_batch_size": 2,
+    "distill_temperature": 1.0,
+    "distill_objective": "reverse_kl",
+    "loss_weights": {
+      "distill": 1.0,
+      "trajectory": 0.1,
+      "anchor": 0.1,
+      "gold": 0.0
+    },
+    "batch_mix": {
+      "distill": 0.8,
+      "trajectory": 0.1,
+      "anchor": 0.1,
+      "gold": 0.0
+    },
+    "refresh_rounds": 1
+  },
+  "mixed_val_subset_size": 32,
+  "mixed_num_candidates": 4
+}
