@@ -215,7 +215,7 @@ This baseline is intentionally cheap and strong: it is the lower-compute referen
 ## Relationship to other components
 
 - **FT-Dojo / FT-Agent task definitions**: task prompts, data adapters, and evaluators follow the FT-Dojo/RD-Agent benchmark conventions; this repository provides a standalone lightweight implementation.
-- **Bayesian-RUA / Bayesian-Agent**: the Bayesian-RSI outer loop shares the methodological lineage of posterior-guided epistemic control (belief over failure/intervention hypotheses, BED-style information-gain selection, GP-BO/local search, M-open escalation) but operates on **global mixed-data/training recipes across generations**, not on per-step robot control.
+- **Bayesian-Agent**: Bayesian-Agent models posterior skill reliability with naive-Bayes-style updates. Bayesian-RSI upgrades this outer Bayesian decision layer to **MDA**, maintaining structured posterior beliefs over competing global training/data hypotheses together with expected-information-gain selection, hierarchical ledger updates, GP-BO/local search, and M-open escalation across generations.
 - **Legacy per-task loop**: `bayesian_rsi/loop.py` + `bayes.py` + `ledger.py` also contain the earlier per-task exploration loop used during development; the public configs focus on the pooled global-mixed baseline and search pipelines. `mopd.py` is an optional experimental multi-teacher distillation crossgen path.
 
 ## Citation
